@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekly Paper Digest 2026-12-14</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N22XGSKTFW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-N22XGSKTFW');
+  </script>
+
+  <!-- Audio Analytics -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const audio = document.getElementById("podcast-player");
+      if (!audio || typeof gtag !== "function") return;
+
+      const episode = audio.dataset.episode;
+      const reached = new Set();
+      let playedOnce = false;
+
+      audio.addEventListener("play", () => {
+        if (playedOnce) return;
+        playedOnce = true;
+        gtag("event", "podcast_play", {
+          episode,
+          page_path: location.pathname
+        });
+      });
+
+      audio.addEventListener("timeupdate", () => {
+        if (!audio.duration || !isFinite(audio.duration)) return;
+
+        const percent = Math.floor((audio.currentTime / audio.duration) * 100);
+
+        [25, 50, 75, 100].forEach((milestone) => {
+          if (percent >= milestone && !reached.has(milestone)) {
+            reached.add(milestone);
+            gtag("event", "podcast_progress", {
+              episode,
+              page_path: location.pathname,
+              progress_percent: milestone,
+              audio_current_time: Math.round(audio.currentTime),
+              audio_duration: Math.round(audio.duration)
+            });
+          }
+        });
+      });
+    });
+  </script>
+</head>
+
+<body>
+  <div class="container">
+    <nav class="site-nav" aria-label="Site navigation">
+      <a class="site-home-link" href="https://kuroppy.github.io/weekly_paper_digest/">
+        ← Weekly Paper Digest Home
+      </a>
+    </nav>
+
+    <header class="page-header">
+      <h1>Weekly Paper Digest</h1>
+      <p class="page-meta">2026-12-14</p>
+    </header>
+
+    <audio id="podcast-player" data-episode="2026-12-14" controls preload="metadata">
+  <source src="https://github.com/user-attachments/files/36475846/audio.mp3" type="audio/mpeg">
+</audio>
+
+    <h2>Deep Dive</h2><ol><li>Microbial DNA decay within stalagmites preserves a molecular record of time.</li><li>Perspective paper Immigration is not neutral: upstream species filtering determines microbial communities in wastewater treatment.</li></ol>
+<h2>ShortNews</h2><ol><li>Cophylogenetic inference of virus-host interactions using CoEvoLink.</li><li>Hibernation factors are prone to structural divergence and spontaneous loss in bacterial species.</li><li>Bacillus competence pili can bind single- and double-stranded DNA and mediate uptake.</li></ol>
+
+    <hr>
+
+    <section class="paper-list">
+  <h2>Deep Dive</h2>
+<article class="paper-card">
+  <h3>Microbial DNA decay within stalagmites preserves a molecular record of time.</h3>
+  <p class="journal">Nature communications</p>
+  <p><a href="https://doi.org/10.1038/s41467-026-79804-y">https://doi.org/10.1038/s41467-026-79804-y</a></p>
+</article>
+<article class="paper-card">
+  <h3>Perspective paper Immigration is not neutral: upstream species filtering determines microbial communities in wastewater treatment.</h3>
+  <p class="journal">The ISME journal</p>
+  <p><a href="https://doi.org/10.1093/ismejo/wrag304">https://doi.org/10.1093/ismejo/wrag304</a></p>
+</article>
+</section>
+<section class="paper-list">
+  <h2>ShortNews</h2>
+<article class="paper-card">
+  <h3>Cophylogenetic inference of virus-host interactions using CoEvoLink.</h3>
+  <p class="journal">Genome research</p>
+  <p><a href="https://doi.org/10.1101/gr.282195.126">https://doi.org/10.1101/gr.282195.126</a></p>
+</article>
+<article class="paper-card">
+  <h3>Hibernation factors are prone to structural divergence and spontaneous loss in bacterial species.</h3>
+  <p class="journal">Nature communications</p>
+  <p><a href="https://doi.org/10.1038/s41467-026-79971-y">https://doi.org/10.1038/s41467-026-79971-y</a></p>
+</article>
+<article class="paper-card">
+  <h3>Bacillus competence pili can bind single- and double-stranded DNA and mediate uptake.</h3>
+  <p class="journal">Nucleic acids research</p>
+  <p><a href="https://doi.org/10.1093/nar/gkag1331">https://doi.org/10.1093/nar/gkag1331</a></p>
+</article>
+</section>
+
+    <footer class="episode-footer">
+      <p><a href="curation.html">📝 How this episode was curated</a></p>
+      論文のレビューから選定、番組構成まで、このエピソードができるまでの編集過程を公開しています。
+      <p><a href="../../editorial_notes/editorial_meeting_notes_2026-12-14.html">📝 Read the Editorial Note of this episode</a></p>
+      論文を読みながらAIと交わした編集会議の記録です。
+    </footer>
+  </div>
+</body>
+</html>

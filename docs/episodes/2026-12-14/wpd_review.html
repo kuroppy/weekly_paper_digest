@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Review — 2026.12.14</title>
+<style>
+:root{
+  --bg:#fbfaf6;
+  --paper:#fffefa;
+  --text:#1f211e;
+  --muted:#76786f;
+  --line:#d7d9d1;
+  --accent:#176b68;
+  --accent-soft:rgba(23,107,104,.06);
+  --caution:#8a6940;
+  --caution-bg:#f8f3e9;
+  --shadow:0 18px 54px rgba(20,24,22,.16);
+  --max:980px;
+  --reading:800px;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Yu Mincho","Hiragino Mincho ProN",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.75}
+body.modal-open{overflow:hidden}
+a{color:inherit}
+.page{max-width:var(--max);margin:0 auto;padding:52px 42px 80px}
+.site-head{padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:8px}
+h1{font-family:var(--serif);font-size:clamp(2rem,5vw,3.4rem);font-weight:500;line-height:1.08;letter-spacing:-.02em;margin:0}
+.subtitle{margin-top:10px;color:var(--muted);font-family:var(--serif);font-style:italic;font-size:1.05rem}
+.intro-card{max-width:var(--reading);margin:0 0 26px}
+.intro-card p{margin:0 0 8px}
+.disclaimer{font-size:.9rem;color:var(--muted);line-height:1.7}
+.toolbar{max-width:var(--reading);display:flex;align-items:center;gap:12px;margin:0 0 8px;padding:11px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.search-wrap{flex:1}
+#search{width:100%;border:0;background:transparent;padding:5px 0;font:inherit;color:var(--text);outline:none}
+#search::placeholder{color:#9a9c95}
+.visible-count{font-size:.85rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.paper-list{max-width:var(--reading)}
+.paper{display:grid;grid-template-columns:42px minmax(0,1fr) 24px;gap:12px;align-items:start;padding:21px 4px 22px;border-bottom:1px solid var(--line);cursor:pointer;outline:none;transition:background .15s ease,padding .15s ease,margin .15s ease}
+.paper:hover,.paper:focus-visible{background:var(--accent-soft);margin-left:-12px;margin-right:-12px;padding-left:16px;padding-right:16px}
+.paper-num{font-family:var(--serif);font-size:.96rem;color:var(--accent);padding-top:3px;font-variant-numeric:tabular-nums}
+.paper-title{font-family:var(--serif);font-weight:600;font-size:1.18rem;line-height:1.42;margin:0}
+.paper-meta{margin-top:4px;color:var(--muted);font-size:.85rem}
+.one-line{margin:9px 0 0;line-height:1.7;color:#363a34;font-size:.96rem}
+.paper-open{color:var(--accent);font-family:var(--serif);font-size:1.2rem;line-height:1;padding-top:4px;text-align:right}
+.hidden{display:none!important}
+.footer-note{max-width:var(--reading);margin-top:28px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
+
+.modal[hidden]{display:none}
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:28px}
+.modal-backdrop{position:absolute;inset:0;background:rgba(31,33,30,.42);backdrop-filter:blur(2px)}
+.modal-panel{position:relative;z-index:1;width:min(760px,100%);max-height:min(84vh,900px);overflow:auto;background:var(--paper);border:1px solid rgba(31,33,30,.12);box-shadow:var(--shadow);padding:34px 38px 30px}
+.modal-close{position:absolute;top:14px;right:17px;border:0;background:transparent;color:var(--muted);font-family:var(--serif);font-size:1.7rem;line-height:1;cursor:pointer;padding:4px 8px}
+.modal-close:hover{color:var(--text)}
+.modal-number{font-family:var(--serif);color:var(--accent);font-size:.9rem;margin-bottom:6px}
+.modal-title{font-family:var(--serif);font-size:clamp(1.35rem,3vw,1.8rem);font-weight:600;line-height:1.4;margin:0;padding-right:26px}
+.modal-authors{color:#4d514a;font-size:.9rem;line-height:1.55;margin-top:10px}
+.modal-meta{color:var(--muted);font-size:.88rem;margin-top:4px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.detail-list{margin-top:6px}
+.detail-row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;padding:13px 0;border-bottom:1px solid #e7e8e2}
+.detail-label{font-weight:650;font-size:.9rem;color:#42463f}
+.detail-row.caution{margin-top:8px;padding:12px 12px;background:var(--caution-bg);border-bottom:0}
+.detail-row.caution .detail-label{color:var(--caution)}
+.modal-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px}
+.original-link{color:var(--accent);font-weight:650;text-decoration:none;border-bottom:1px solid rgba(23,107,104,.3)}
+.original-link:hover{border-color:var(--accent)}
+.doi{font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
+
+@media(max-width:700px){
+  .page{padding:34px 20px 60px}
+  .paper{grid-template-columns:30px minmax(0,1fr) 18px;gap:8px;padding:18px 0 19px}
+  .paper:hover,.paper:focus-visible{margin-left:-8px;margin-right:-8px;padding-left:8px;padding-right:8px}
+  .paper-title{font-size:1.08rem}
+  .one-line{font-size:.93rem}
+  .modal{padding:12px}
+  .modal-panel{max-height:92vh;padding:28px 22px 24px}
+  .detail-row{grid-template-columns:1fr;gap:4px;padding:11px 0}
+  .modal-footer{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="site-head">
+    <div class="eyebrow">Weekly Paper Digest</div>
+    <h1>Paper Review — 2026.12.14</h1>
+    <div class="subtitle">This week in Genome Microbiology · 25 papers</div>
+  </header>
+
+  
+<section class="intro-card">
+  <p>今週収集した25報を、ひとことずつ眺められる形にまとめています。気になった論文を選ぶと、要点をもう少し詳しく読めます。</p>
+  <p class="disclaimer">要約・整理には生成AIを使用しており、主に論文Abstractに基づいています。内容には誤りや過度な単純化が含まれる可能性があります。詳細は原論文をご確認ください。</p>
+</section>
+
+
+  <div class="toolbar">
+    <div class="search-wrap">
+      <input id="search" type="search" placeholder="タイトル・Journal・内容から検索" aria-label="論文を検索">
+    </div>
+    <div class="visible-count" id="visibleCount"></div>
+  </div>
+
+  <main class="paper-list">
+    
+<article class="paper" data-search="ancient evolution of human pathogens. science (new york, n.y.) houldcroft cj, warinner c 古代dnaが病原体の存在確認から感染症の社会史の復元へ進んでいる点が面白いです。 古代病原体ゲノム研究の近年の成果を概観した。 過去の感染症、共感染、絶滅系統、現代とは異なる分布が明らかになってきた。 古代タンパク質やrnaも含めた感染症史の復元可能性を提示。 古代dna研究のレビュー。 文献選定基準や個別研究の検証内容は不明。" data-modal-id="paper-modal-1" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="paper-modal-1">
+  <div class="paper-num">01</div>
+  <div class="paper-main">
+    <h2 class="paper-title">Ancient evolution of human pathogens.</h2>
+    <div class="paper-meta">Science (New York, N.Y.) · 2026 Dec 10</div>
+    <p class="one-line">古代DNAが病原体の存在確認から感染症の社会史の復元へ進んでいる点が面白いです。</p>
+  </div>
+  <div class="paper-open" aria-hidden="true">＋</div>
+</article>
+
+<article class="paper" data-search="cophylogenetic inference of virus-host interactions using coevolink. genome research chowdhury mzus, murali tm, sashittal p 宿主予測に共進化の履歴を持ち込むのは筋のよい発想です。 ウイルスと宿主の共進化を考慮したcoevolinkを開発。 ファージ宿主予測を改善し未登録のコウモリ宿主候補を推定した。 配列由来コストを組み込んだ共系統最節約問題の多項式時間解法。 シミュレーション、virion、メタゲノムベンチマーク。 系統樹誤差や宿主転換への頑健性、改善幅は不明。" data-modal-id="paper-modal-2" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="paper-modal-2">
+  <div class="paper-num">02</div>
+  <div class="paper-main">
+    <h2 class="paper-title">Cophylogenetic inference of virus-host interactions using CoEvoLink.</h2>
+    <div class="paper-meta">Genome research · 2026 Dec 08</div>
+    <p class="one-line">宿主予測に共進化の履歴を持ち込むのは筋のよい発想です。</p>
+  </div>
+  <div class="paper-open" aria-hidden="true">＋</div>
+</article>
+
+<article class="paper" data-search="on the origin and adaptation of alkaliphilic bacteria in deep geological time. proceedings of the national academy of sciences of the united states of america yi l, de koning apj, solanki r, strous m 好アルカリ性を一度獲得すれば固定される性質ではなく、維持を要する状態と見る点が興味深いです。 ソーダ湖細菌の起源と環境遷移を推定。 約30系統で好アルカリ性が進化し、最古の現存系統は約22億年前と推定。二種のna輸送体獲得が環境遷移と関連。 好アルカリ性の反復進化と輸送体の収斂的獲得。 2644ゲノム、確率的祖先状態復元、遺伝子樹と種系統樹の照合。 年代や遷移回数はモデル依存。輸送体の必要十分性は不明。" data-modal-id="paper-modal-3" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="paper-modal-3">
+  <div class="paper-num">03</div>
+  <div class="paper-main">
+    <h2 class="paper-title">On the origin and adaptation of alkaliphilic bacteria in deep geological time.</h2>
+    <div class="paper-meta">Proceedings of the National Academy of Sciences of the United States of America · 2026 Dec 15</div>
+    <p class="one-line">好アルカリ性を一度獲得すれば固定される性質ではなく、維持を要する状態と見る点が興味深いです。</p>
+  </div>
+  <div class="paper-open" aria-hidden="true">＋</div>
+</article>
+
+<article class="paper" data-search="ancient dna traces the origins of european dog breeds. nature bird n, bergström a 犬の品種成立史は興味深いですが、タイトルだけでは研究の実質を評価できません。 タイトル上は古代dnaによる欧州犬種の起源の追跡。 不明。 不明。 古代dna以外の方法・データは不明。 abstract欠損。evidenceの低点は研究自体の弱さを意味しない。" data-modal-id="paper-modal-4" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="paper-modal-4">
+  <div class="paper-num">04</div>
+  <div class="paper-main">
+    <h2 class="paper-title">Ancient DNA traces the origins of European dog breeds.</h2>
+    <div class="paper-meta">Nature · 2026 Dec 09</div>
+    <p class="one-line">犬の品種成立史は興味深いですが、タイトルだけでは研究の実質を評価できません。</p>
+  </div>
+  <div class="paper-open" aria-hidden="true">＋</div>
+</article>
+
+<article class="paper" data-search="structural features of alu rna. éminences grise behind adar-mediated alu editing. nucleic acids research borovská i, leginus l, hučko m, klucar l, královičová j rna編集を単純な二本鎖の安定性だけで説明できないという点が面白いです。 alu rna構造とadar編集の関係を検証。 予測二本鎖安定性より保存された祖先的構造の形成が編集効率に重要だった。 alu内部構造による編集制御層の提示。 プラスミドレポーター、構造誘導変異、rna構造マッピング、srp9/14操作。 内在性転写産物全般への一般化は不明。" data-modal-id="paper-modal-5" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="paper-modal-5">
+  <div class="paper-num">05</div>
+  <div class="paper-main">
+    <h2 class="paper-title">Structural features of Alu RNA. Éminences grise behind ADAR-mediated Alu editing.</h2>
+    <div class="paper-meta">Nucleic acids research · 2026 Nov 23</div>
+    <p class="one-line">RNA編集を単純な二本鎖の安定性だけで説明できないという点が面白いです。</p>
+  </div>
+  <div class="paper-open" aria-hidden="true">＋</div>
+</article>
+
+<article class="paper" data-search="a conserved type iii effector protein modulates pathogen-associated organ abscission in apple and arabidopsis. proceedings of the national academy of sciences of the united states of america yuan x, slack sm, schachterle jk, wang p, guo h, yin y, sundin gw 植物が感染部位を切り離す防御を細菌が妨げるという攻防が面白いです。 細菌のiii型エフェクターが植物の器官脱離に及ぼす作用を調べた。 hopptoceaとhopc1が脱離を遅らせ、細菌増殖を促進した。atgalk2も防御に関与。 器官脱離を標的とする保存された病原性機構。 リンゴとシロイヌナズナ、野外・制御条件、遺伝子欠失、発現解析、t-dna変異体。 直接的な分子標的や他植物への一般化は不明。" data-modal-id="paper-modal-6" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="paper-modal-6">
+  <div class="paper-num">06</div>
+  <div class="paper-main">
+    <h2 class="paper-title">A conserved type III effector protein modulates pathogen-associated organ abscission in apple and Arabidopsis.</h2>
+    <div class="paper-meta">Proceedings of the National Academy of Sciences of the United States of America · 2026 Dec 15</div>
+    <p class="one-line">植物が感染部位を切り離す防御を細菌が妨げるという攻防が面白いです。</p>
+  </div>
+  <div class="paper-open" aria-hidden="true">＋</div>
+</article>
+
+<article class="paper" data-search="structural basis of multimodal adsorption and infection initiation by vibrio phage peru-2. proceedings of the national academy of sciences of the united states of america yu h, zhao j, yue j, molineux ij, liu j, robins wp, mekalanos jj ファージがバイオフィルム成分を利用して感染を始める構造的な仕組みが気になります。 vibrioファージperu-2の吸着と感染開始を構造解析。 六つの柔軟なテールスパイクがvpsへの結合に関与し、複数様式の吸着が観察された。 peru-2の多様な吸着様式とゲノム放出中間体の解明。 単粒子cryo-em、cryo-et、酵素活性解析。 各構造の必須性や他ファージへの一般化は不明。" data-modal-id="paper-modal-7" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="paper-modal-7">
+  <div class="paper-num">07</div>
+  <div class="paper-main">
+    <h2 class="paper-title">Structural basis of multimodal adsorption and infection initiation by Vibrio phage Peru-2.</h2>
+    <div class="paper-meta">Proceedings of the National Academy of Sciences of the United States of America · 2026 Dec 15</div>
+    <p class="one-line">ファージがバイオフィルム成分を利用して感染を始める構造的な仕組みが気になります。</p>
+  </div>
+  <div class="paper-open" aria-hidden="true">＋</div>
+</article>
+
+<article class="paper" data-search="naturally elevated co2 reshapes sea urchin diet, gut microbiomes, and host-microbiome transcriptional responses. the isme journal hudson cj, harvey bp, huerlimann r, tatsumi c, jolly j, ravasi t 環境変化が餌を介して宿主と微生物の双方に作用する可能性を扱う点がよいです。 日本の火山性co2湧出域でウニの腸内環境を比較。 群集組成、宿主・微生物の転写、餌藻類組成が変化したが微生物多様性は変化しなかった。 自然の酸性化に伴う多層的な宿主微生物系の再編。 群集解析、宿主・微生物トランスクリプトーム、食性、共発現解析。 餌とco2の直接効果を区別できず、サンプル数も不明。" data-modal-id="paper-modal-8" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="paper-modal-8">
+  <div class="paper-num">08</div>
+  <div class="paper-main">
+    <h2 class="paper-title">Naturally elevated CO2 reshapes sea urchin diet, gut microbiomes, and host-microbiome transcriptional responses.</h2>
+    <div class="paper-meta">The ISME journal · 2026 Dec 09</div>
+    <p class="one-line">環境変化が餌を介して宿主と微生物の双方に作用する可能性を扱う点がよいです。</p>
+  </div>
+  <div class="paper-open" aria-hidden="true">＋</div>
+</article>
+
+<article class="paper" data-search="microbial dna decay within stalagmites preserves a molecular record of time. nature communications winkler l, borry m, stahl r, johnson kr, frisia s, küsel k, warinner c 微生物dnaの劣化そのものを時計として使う発想が面白いです。 ラオスの石筍で微生物古代dnaの劣化を年代と比較。 断片短縮と末端脱アミノ化が進み、pmaxは約2.7万年間飽和しなかった。 石筍dnaを利用する地質年代時計の基盤。 約3.8万年の石筍、メタゲノムアセンブリ、pydamage。 地点固有の指標であり他環境での較正と汚染評価が必要。" data-modal-id="paper-modal-9" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="paper-modal-9">
+  <div class="paper-num">09</div>
+  <div class="paper-main">
+    <h2 class="paper-title">Microbial DNA decay within stalagmites preserves a molecular record of time.</h2>
+    <div class="paper-meta">Nature communications · 2026 Dec 08</div>
+    <p class="one-line">微生物DNAの劣化そのものを時計として使う発想が面白いです。</p>
+  </div>
+  <div class="paper-open" aria-hidden="true">＋</div>
+</article>
+
+<article class="paper" data-search="convergent evolution shaped the adaptation of chlamydiae to dictyostelid hosts. mbio helmlinger l, collingro a, panhölzl f, cyran n, holland m, disalvo s, haselkorn t, horn m 十億年以上保存された生活環が宿主の社会生活に合わせて独立に縮小したという話は魅力的です。 細胞性粘菌に共生するクラミジアの生活環を比較。 七共生体で発生制御遺伝子が減少し、典型的な細胞外形態を経ず感染した。独立した水平伝播も推定。 宿主の条件的多細胞性に伴う古い生活環の収斂的縮小。 二科七共生体、比較ゲノム、tem、転写解析、感染実験。 宿主多細胞性が直接の選択要因だったかは歴史的推論。" data-modal-id="paper-modal-10" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="paper-modal-10">
+  <div class="paper-num">10</div>
+  <div class="paper-main">
+    <h2 class="paper-title">Convergent evolution shaped the adaptation of chlamydiae to dictyostelid hosts.</h2>
+    <div class="paper-meta">mBio · 2026 Dec 11</div>
+    <p class="one-line">十億年以上保存された生活環が宿主の社会生活に合わせて独立に縮小したという話は魅力的です。</p>
+  </div>
+  <div class="paper-open" aria-hidden="true">＋</div>
+</article>
+
+<article class="paper" data-search="perspective paper immigration is not neutral: upstream species filtering determines microbial communities in wastewater treatment. the isme journal peces m, vestergaard sz, riisgaard-jensen m, nierychlo m, nielsen ph 流入菌を単なるノイズではなく群集形成の出発点として捉え直す議論です。 活性汚泥群集の移入モデルを再検討。 著者は全検出分類群が流入水にも存在し、中立モデルの不適合は移入の否定ではないと論じる。 受動的・能動的移入者と上流の階層的選別の区別。 既存の深度の高いdna解析と群集モデルに基づくperspective。 流入での検出は永続的な常在集団の不存在を直接証明しない。" data-modal-id="paper-modal-11" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="paper-modal-11">
+  <div class="paper-num">11</div>
+  <div class="paper-main">
+    <h2 class="paper-title">Perspective paper Immigration is not neutral: upstream species filtering determines microbial communities in wastewater treatment.</h2>
+    <div class="paper-meta">The ISME journal · 2026 Dec 07</div>
+    <p class="one-line">流入菌を単なるノイズではなく群集形成の出発点として捉え直す議論です。</p>
+  </div>
+  <div class="paper-open" aria-hidden="true">＋</div>
+</article>
+
+<article class="paper" data-search="profinder: candidate constitutive promoter prediction across the bacterial tree for genetic tool development in non-model species. nucleic acids research gautam a, marsh jw 非モデル細菌で使えるプロモーター候補を得るという実務的に明快な研究です。 細菌横断的な構成的プロモーター予測法profinderを開発。 既存分類器に匹敵する精度とgc極端値への頑健性を示し、ほぼ全ゲノムで候補を得た。 保存マーカーと系統横断モチーフを利用する候補選定。 98遺伝子、72モチーフ、56700ゲノム、149門。 候補の存在は実際の構成的発現を保証しない。" data-modal-id="paper-modal-12" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="paper-modal-12">
+  <div class="paper-num">12</div>
+  <div class="paper-main">
+    <h2 class="paper-title">ProFinder: candidate constitutive promoter prediction across the bacterial tree for genetic tool development in non-model species.</h2>
+    <div class="paper-meta">Nucleic acids research · 2026 Nov 23</div>
+    <p class="one-line">非モデル細菌で使えるプロモーター候補を得るという実務的に明快な研究です。</p>
+  </div>
+  <div class="paper-open" aria-hidden="true">＋</div>
+</article>
+
+<article class="paper" data-search="trident-an r package to automate transductomics analysis of virus-like particle mediated dna mobilization. microbiome maier jl, gin c, rabasco j, yang y, bass a, spencer w, duerkop ba, callahan b, et al. 目視判定に依存していた解析を再現可能にする点に価値があります。 vlp由来リードのカバレッジパターンを分類するtridentを開発。 人間同士の一致度に近い分類を短時間で実施し、マウス腸内の特定細菌科由来dnaの濃縮を検出。 transductomicsの自動分類rパッケージ。 vlp精製、メタゲノムコンティグへのマッピング、パターン照合、マウス糞便。 dnaの包装は実際の遺伝子伝達成功を示さない。" data-modal-id="paper-modal-13" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="paper-modal-13">
+  <div class="paper-num">13</div>
+  <div class="paper-main">
+    <h2 class="paper-title">TrIdent-an R package to automate transductomics analysis of virus-like particle mediated DNA mobilization.</h2>
+    <div class="paper-meta">Microbiome · 2026 Sep 16</div>
+    <p class="one-line">目視判定に依存していた解析を再現可能にする点に価値があります。</p>
+  </div>
+  <div class="paper-open" aria-hidden="true">＋</div>
+</article>
+
+<article class="paper" data-search="multi-omics processing pipeline (mopp): coverage-guided denoising of microbial metagenomic, metatranscriptomic, and metatranslatomic profiles. msystems weng y, moyne o, walker c, haddad e, lieng c, chin l, rahman g, mcdonald d, et al. 短いリードの誤割当てを別のオミクス層で抑える発想は実用的です。 メタゲノムのカバレッジ幅でrna解析用参照を絞るmoppを開発。 検出ゲノム単位を99%削減しつつリード88%を保持、f1を0.02から0.61へ改善。 ゲノム・転写・翻訳層の統合的ノイズ除去。 79種の合成群集、metaribo-seq、乳児・成人糞便データ。 参照が乏しい群集や低存在量の活性菌では真の信号を除く可能性。" data-modal-id="paper-modal-14" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="paper-modal-14">
+  <div class="paper-num">14</div>
+  <div class="paper-main">
+    <h2 class="paper-title">Multi-Omics Processing Pipeline (MOPP): coverage-guided denoising of microbial metagenomic, metatranscriptomic, and metatranslatomic profiles.</h2>
+    <div class="paper-meta">mSystems · 2026 Dec 08</div>
+    <p class="one-line">短いリードの誤割当てを別のオミクス層で抑える発想は実用的です。</p>
+  </div>
+  <div class="paper-open" aria-hidden="true">＋</div>
+</article>
+
+<article class="paper" data-search="transcription termination safeguards quiescent chromatin for faithful cell-cycle reentry. science advances prashanth ak, bhardwaj a, kadumuri rv, chavali s, chalamcharla vr 休止状態を受動的な停止ではなく能動的な構造維持と見る点が面白いです。 分裂酵母の休止期における転写終結因子ppn1の役割を解析。 ppn1欠損でコヒーシン配置が崩れ再増殖時に異数性が生じ、再導入で回復した。 転写ストレスによる休止期の構造的消耗という概念。 分裂酵母、ppn1領域解析、クロマチン・細胞周期解析、再導入。 他の真核生物への一般化と寿命との関係は未確定。" data-modal-id="paper-modal-15" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="paper-modal-15">
+  <div class="paper-num">15</div>
+  <div class="paper-main">
+    <h2 class="paper-title">Transcription termination safeguards quiescent chromatin for faithful cell-cycle reentry.</h2>
+    <div class="paper-meta">Science advances · 2026 Dec 11</div>
+    <p class="one-line">休止状態を受動的な停止ではなく能動的な構造維持と見る点が面白いです。</p>
+  </div>
+  <div class="paper-open" aria-hidden="true">＋</div>
+</article>
+
+<article class="paper" data-search="identification of novel antibiotic resistance gene variants in pet café animals. ecotoxicology and environmental safety li m, wu z, wei j, ke h, zhong p, ling j, ruan y, ye x, et al. 機能メタゲノムで配列予測だけでは見落とす耐性遺伝子を探す点に価値があります。 ペットカフェ動物の機能的レジストームを調査。 167の非冗長耐性遺伝子と七つの新規機能変異候補を同定。 ペットカフェが見過ごされてきた機能的耐性遺伝子の貯蔵場所である可能性。 三店舗56試料、20糞便試料の機能メタゲノム、配列・系統・機能解析。 店舗数が限られ、ヒトへの伝播は示していない。" data-modal-id="paper-modal-16" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="paper-modal-16">
+  <div class="paper-num">16</div>
+  <div class="paper-main">
+    <h2 class="paper-title">Identification of novel antibiotic resistance gene variants in pet café animals.</h2>
+    <div class="paper-meta">Ecotoxicology and environmental safety · 2026 Dec 10</div>
+    <p class="one-line">機能メタゲノムで配列予測だけでは見落とす耐性遺伝子を探す点に価値があります。</p>
+  </div>
+  <div class="paper-open" aria-hidden="true">＋</div>
+</article>
+
+<article class="paper" data-search="comparison of bacterial and antibiotic resistance gene profiles among bioaerosols found in pig confinement buildings and their surrounding environment. applied and environmental microbiology khalloufi a, thibodeau a, thériault wp, létourneau v, turgeon n, lemieux j, st-germain m-w, veillette m, et al. 畜舎の排気口を監視地点として使うという実務的な問いが明快です。 養豚施設からの細菌と耐性遺伝子の空中拡散を調査。 粒子と細菌濃度は屋内から風下へ低下し、排気口の群集は屋内に類似した。 排気口採取の監視手法としての有用性。 八施設、屋内・排気口・風下1km、粒子測定、dna定量、群集解析。 気象条件や背景由来の寄与、感染性は不明。" data-modal-id="paper-modal-17" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="paper-modal-17">
+  <div class="paper-num">17</div>
+  <div class="paper-main">
+    <h2 class="paper-title">Comparison of bacterial and antibiotic resistance gene profiles among bioaerosols found in pig confinement buildings and their surrounding environment.</h2>
+    <div class="paper-meta">Applied and environmental microbiology · 2026 Dec 09</div>
+    <p class="one-line">畜舎の排気口を監視地点として使うという実務的な問いが明快です。</p>
+  </div>
+  <div class="paper-open" aria-hidden="true">＋</div>
+</article>
+
+<article class="paper" data-search="genomic, physiological, and transcriptomic responses to ph stress in &quot;methylocystis sumavensis&quot; jan1, a novel peatland methanotroph. applied and environmental microbiology nweze ja, wutkowska m, ibrahim g, daebeler a phストレスへの応答が酸性側とアルカリ側で対称ではない点が興味深いです。 泥炭地由来メタン酸化菌jan1を分離しph応答を解析。 両ストレスで膜・輸送・修復関連転写が増え、酸性側では呼吸レドックス調整関連遺伝子が誘導された。 メタン酸化菌のph耐性を支える代謝可塑性。 集積培養、単細胞選別、ゲノム、ph5.0・6.8・9.0の転写比較。 転写変化は酵素活性や生態系のメタン消費を直接示さない。" data-modal-id="paper-modal-18" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="paper-modal-18">
+  <div class="paper-num">18</div>
+  <div class="paper-main">
+    <h2 class="paper-title">Genomic, physiological, and transcriptomic responses to pH stress in &quot;Methylocystis sumavensis&quot; JAN1, a novel peatland methanotroph.</h2>
+    <div class="paper-meta">Applied and environmental microbiology · 2026 Dec 09</div>
+    <p class="one-line">pHストレスへの応答が酸性側とアルカリ側で対称ではない点が興味深いです。</p>
+  </div>
+  <div class="paper-open" aria-hidden="true">＋</div>
+</article>
+
+<article class="paper" data-search="hibernation factors are prone to structural divergence and spontaneous loss in bacterial species. nature communications chan li, omae k, brown cr, amikura k, helena-bueno k, ekemezie cl, clark j, nishide k, et al. 広く保存されていると思われた休眠因子が実は欠失・改変されているという再検討が面白いです。 細菌のリボソーム休眠因子の保存性と構造を再評価。 代表細菌の10%以上で既知因子が全て欠失し、hpf/raia様因子には別構造も存在した。 休眠因子の頻繁な喪失と条件特異的な構造多様化。 比較ゲノム、ドメイン構造解析、ストレス条件での機能評価。 未知の相同因子の見落としや欠失種の生存機構は不明。" data-modal-id="paper-modal-19" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="paper-modal-19">
+  <div class="paper-num">19</div>
+  <div class="paper-main">
+    <h2 class="paper-title">Hibernation factors are prone to structural divergence and spontaneous loss in bacterial species.</h2>
+    <div class="paper-meta">Nature communications · 2026 Dec 07</div>
+    <p class="one-line">広く保存されていると思われた休眠因子が実は欠失・改変されているという再検討が面白いです。</p>
+  </div>
+  <div class="paper-open" aria-hidden="true">＋</div>
+</article>
+
+<article class="paper" data-search="bacterial community profiling and genome-based identification of cultured seafood isolates guide phage cocktail development against pseudomonas bubulae. applied and environmental microbiology lim yx, chen l 群集調査から標的を選び食品上で検証する流れは堅実ですが、自然群集での効果が気になります。 魚介類の腐敗菌を調べ標的ファージ混合物を評価。 p. bubulaeを標的とした三種のファージで菌数が減少したが再増殖や感受性低下も見られた。 群集・ゲノム情報に基づく標的特異的な腐敗制御。 七品目21試料、16s解析、42分離株、ファージゲノム、食品試験。 自然の混合腐敗群集での有効性は未検証。" data-modal-id="paper-modal-20" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="paper-modal-20">
+  <div class="paper-num">20</div>
+  <div class="paper-main">
+    <h2 class="paper-title">Bacterial community profiling and genome-based identification of cultured seafood isolates guide phage cocktail development against Pseudomonas bubulae.</h2>
+    <div class="paper-meta">Applied and environmental microbiology · 2026 Dec 07</div>
+    <p class="one-line">群集調査から標的を選び食品上で検証する流れは堅実ですが、自然群集での効果が気になります。</p>
+  </div>
+  <div class="paper-open" aria-hidden="true">＋</div>
+</article>
+
+<article class="paper" data-search="bacillus competence pili can bind single- and double-stranded dna and mediate uptake. nucleic acids research kilb a, truzzi l, dempwolff f, graumann pl 形質転換の線毛が一本鎖dnaも取り込めるという点は、dna取り込みの理解を広げます。 bacillus類のコンピテンス線毛のdna結合と取り込みを調べた。 主要・副次ピリンが一本鎖と二本鎖dnaに同程度の親和性を示し、一本鎖も膜通過前の区画で移動した。 線毛が両形態のdnaを取り込む機構の提示。 b. subtilisとg. thermodenitrificans、精製ピリン、結合・動態解析。 栄養利用や自然環境での寄与は仮説。" data-modal-id="paper-modal-21" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="paper-modal-21">
+  <div class="paper-num">21</div>
+  <div class="paper-main">
+    <h2 class="paper-title">Bacillus competence pili can bind single- and double-stranded DNA and mediate uptake.</h2>
+    <div class="paper-meta">Nucleic acids research · 2026 Nov 23</div>
+    <p class="one-line">形質転換の線毛が一本鎖DNAも取り込めるという点は、DNA取り込みの理解を広げます。</p>
+  </div>
+  <div class="paper-open" aria-hidden="true">＋</div>
+</article>
+
+<article class="paper" data-search="relaxase asymmetry drives initiation of bacterial conjugation. nature communications gorenkin d, liang r, patkowski jb, bodet-lefèvre s, costa trd, ilangovan a 同じタンパク質二分子が異なる役割を担うという構造的な解決が面白いです。 fプラスミドの接合開始時のtrai協働機構を解析。 非対称二量体が形成され、一方のdna処理と他方のヘリカーゼ装填が連携することを示した。 dna切断とヘリカーゼ装填を結ぶ制御機構。 cryo-em、dna・タンパク質機能解析。 他の接合系への一般化は不明。" data-modal-id="paper-modal-22" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="paper-modal-22">
+  <div class="paper-num">22</div>
+  <div class="paper-main">
+    <h2 class="paper-title">Relaxase asymmetry drives initiation of bacterial conjugation.</h2>
+    <div class="paper-meta">Nature communications · 2026 Nov 03</div>
+    <p class="one-line">同じタンパク質二分子が異なる役割を担うという構造的な解決が面白いです。</p>
+  </div>
+  <div class="paper-open" aria-hidden="true">＋</div>
+</article>
+
+<article class="paper" data-search="atp-dependent dimerization of brxc coordinates brxbcz assembly for phage exclusion. nature communications li s, xu t, zhang w, du s, qi l, tang y, xie r, chen g, et al. brexのメチル化と排除がどのように分離されるかという問いが興味深いです。 大腸菌brexのbrxbcz複合体を構造・機能解析。 atp結合でbrxcが二量体化しbrxbがbrxzとの足場となる。排除とメチル化を分離できる変異も同定。 エネルギー依存的なbrex排除装置の構造基盤。 cryo-em、変異体、酵素活性、防御・メチル化評価。 感染時の最終的な排除機構や他brex型への一般化は不明。" data-modal-id="paper-modal-23" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="paper-modal-23">
+  <div class="paper-num">23</div>
+  <div class="paper-main">
+    <h2 class="paper-title">ATP-dependent dimerization of BrxC coordinates BrxBCZ assembly for phage exclusion.</h2>
+    <div class="paper-meta">Nature communications · 2026 Nov 02</div>
+    <p class="one-line">BREXのメチル化と排除がどのように分離されるかという問いが興味深いです。</p>
+  </div>
+  <div class="paper-open" aria-hidden="true">＋</div>
+</article>
+
+<article class="paper" data-search="evolutionary constraints and genomic plasticity of a distinct thaumarchaeotal group 1.1c lineage from co2-rich groundwater. environmental microbiome kim m, kim sj, ko ks, koh dc, kim dh, chae g, li m, park sj 環境適応を安易に断定せず、比較ゲノムの限界を明示している点がよいです。 酸性・微好気地下水のgroup 1.1c古細菌を比較ゲノム解析。 三magはアンモニア酸化・典型的3hp/4hb経路を欠き、従属栄養と好気呼吸の潜在能力を持つ。コア遺伝子は浄化選択と整合。 地下水系統のゲノム情報拡充と系統内の進化的制約の記述。 三magと公開33ゲノム、系統解析、組換えモデル、dn/ds、コドン解析。 環境メタデータ不統一、mag欠損、taiのモデル依存性。g1/g2の記述にも曖昧さがある。" data-modal-id="paper-modal-24" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="paper-modal-24">
+  <div class="paper-num">24</div>
+  <div class="paper-main">
+    <h2 class="paper-title">Evolutionary constraints and genomic plasticity of a distinct thaumarchaeotal group 1.1c lineage from CO2-rich groundwater.</h2>
+    <div class="paper-meta">Environmental microbiome · 2026 Sep 16</div>
+    <p class="one-line">環境適応を安易に断定せず、比較ゲノムの限界を明示している点がよいです。</p>
+  </div>
+  <div class="paper-open" aria-hidden="true">＋</div>
+</article>
+
+<article class="paper" data-search="profiling the intratumoral microbiome in murine pancreatic ductal adenocarcinoma: a longitudinal assessment of contamination sources and decontamination strategies. msystems dang l, eskelson l, hamm j, wollborn t, dresbach a, blumberg j, wegner u, beißbarth t, et al. 試料処理者の痕跡まで長期的に追った点が低バイオマス研究にとって重要です。 マウス膵腫瘍の微生物解析で汚染源と除染手法を評価。 処理者や時期が陰性対照の組成に影響し、nj法が比較指標と反復一致度で優れた。凍結試料では有望だがffpeでは限界があった。 長期汚染評価に基づく全長16s解析の除染指針。 四年間337陰性対照、nanopore全長16s、四除染法、技術反復、kpcマウス。 単一の研究環境・モデルへの依存、除染後の信号が真の腫瘍内菌であることは未確証。" data-modal-id="paper-modal-25" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="paper-modal-25">
+  <div class="paper-num">25</div>
+  <div class="paper-main">
+    <h2 class="paper-title">Profiling the intratumoral microbiome in murine pancreatic ductal adenocarcinoma: a longitudinal assessment of contamination sources and decontamination strategies.</h2>
+    <div class="paper-meta">mSystems · 2026 Dec 10</div>
+    <p class="one-line">試料処理者の痕跡まで長期的に追った点が低バイオマス研究にとって重要です。</p>
+  </div>
+  <div class="paper-open" aria-hidden="true">＋</div>
+</article>
+  </main>
+
+  <p class="footer-note">Weekly Paper Digest — summaries are provided as a guide to the literature, not as a substitute for the original articles.</p>
+</div>
+
+
+<div class="modal" id="paper-modal-1" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="paper-modal-1-title">
+    <button class="modal-close" type="button" data-close-modal aria-label="閉じる">×</button>
+    <div class="modal-number">01</div>
+    <h2 class="modal-title" id="paper-modal-1-title">Ancient evolution of human pathogens.</h2>
+    <div class="modal-authors">Houldcroft CJ, Warinner C</div>
+    <div class="modal-meta">Science (New York, N.Y.) · 2026 Dec 10</div>
+
+    <div class="detail-list">
+      <div class="detail-row"><div class="detail-label">やったこと</div><div>古代病原体ゲノム研究の近年の成果を概観した。</div></div>
+      <div class="detail-row"><div class="detail-label">主な結果</div><div>過去の感染症、共感染、絶滅系統、現代とは異なる分布が明らかになってきた。</div></div>
+      <div class="detail-row"><div class="detail-label">新規性</div><div>古代タンパク質やRNAも含めた感染症史の復元可能性を提示。</div></div>
+      <div class="detail-row"><div class="detail-label">方法・データ</div><div>古代DNA研究のレビュー。</div></div>
+      <div class="detail-row caution"><div class="detail-label">注意点</div><div>文献選定基準や個別研究の検証内容は不明。</div></div>
+    </div>
+
+    <div class="modal-footer">
+      <a class="original-link" href="https://pubmed.ncbi.nlm.nih.gov/43165683/" target="_blank" rel="noopener">Original paper ↗</a>
+      <span class="doi">DOI: 10.1126/science.aea1196</span>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="paper-modal-2" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="paper-modal-2-title">
+    <button class="modal-close" type="button" data-close-modal aria-label="閉じる">×</button>
+    <div class="modal-number">02</div>
+    <h2 class="modal-title" id="paper-modal-2-title">Cophylogenetic inference of virus-host interactions using CoEvoLink.</h2>
+    <div class="modal-authors">Chowdhury MZUS, Murali TM, Sashittal P</div>
+    <div class="modal-meta">Genome research · 2026 Dec 08</div>
+
+    <div class="detail-list">
+      <div class="detail-row"><div class="detail-label">やったこと</div><div>ウイルスと宿主の共進化を考慮したCoEvoLinkを開発。</div></div>
+      <div class="detail-row"><div class="detail-label">主な結果</div><div>ファージ宿主予測を改善し未登録のコウモリ宿主候補を推定した。</div></div>
+      <div class="detail-row"><div class="detail-label">新規性</div><div>配列由来コストを組み込んだ共系統最節約問題の多項式時間解法。</div></div>
+      <div class="detail-row"><div class="detail-label">方法・データ</div><div>シミュレーション、VIRION、メタゲノムベンチマーク。</div></div>
+      <div class="detail-row caution"><div class="detail-label">注意点</div><div>系統樹誤差や宿主転換への頑健性、改善幅は不明。</div></div>
+    </div>
+
+    <div class="modal-footer">
+      <a class="original-link" href="https://pubmed.ncbi.nlm.nih.gov/43154798/" target="_blank" rel="noopener">Original paper ↗</a>
+      <span class="doi">DOI: 10.1101/gr.282195.126</span>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="paper-modal-3" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="paper-modal-3-title">
+    <button class="modal-close" type="button" data-close-modal aria-label="閉じる">×</button>
+    <div class="modal-number">03</div>
+    <h2 class="modal-title" id="paper-modal-3-title">On the origin and adaptation of alkaliphilic bacteria in deep geological time.</h2>
+    <div class="modal-authors">Yi L, de Koning APJ, Solanki R, Strous M</div>
+    <div class="modal-meta">Proceedings of the National Academy of Sciences of the United States of America · 2026 Dec 15</div>
+
+    <div class="detail-list">
+      <div class="detail-row"><div class="detail-label">やったこと</div><div>ソーダ湖細菌の起源と環境遷移を推定。</div></div>
+      <div class="detail-row"><div class="detail-label">主な結果</div><div>約30系統で好アルカリ性が進化し、最古の現存系統は約22億年前と推定。二種のNa輸送体獲得が環境遷移と関連。</div></div>
+      <div class="detail-row"><div class="detail-label">新規性</div><div>好アルカリ性の反復進化と輸送体の収斂的獲得。</div></div>
+      <div class="detail-row"><div class="detail-label">方法・データ</div><div>2644ゲノム、確率的祖先状態復元、遺伝子樹と種系統樹の照合。</div></div>
+      <div class="detail-row caution"><div class="detail-label">注意点</div><div>年代や遷移回数はモデル依存。輸送体の必要十分性は不明。</div></div>
+    </div>
+
+    <div class="modal-footer">
+      <a class="original-link" href="https://pubmed.ncbi.nlm.nih.gov/43153517/" target="_blank" rel="noopener">Original paper ↗</a>
+      <span class="doi">DOI: 10.1073/pnas.2620858123</span>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="paper-modal-4" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="paper-modal-4-title">
+    <button class="modal-close" type="button" data-close-modal aria-label="閉じる">×</button>
+    <div class="modal-number">04</div>
+    <h2 class="modal-title" id="paper-modal-4-title">Ancient DNA traces the origins of European dog breeds.</h2>
+    <div class="modal-authors">Bird N, Bergström A</div>
+    <div class="modal-meta">Nature · 2026 Dec 09</div>
+
+    <div class="detail-list">
+      <div class="detail-row"><div class="detail-label">やったこと</div><div>タイトル上は古代DNAによる欧州犬種の起源の追跡。</div></div>
+      <div class="detail-row"><div class="detail-label">主な結果</div><div>不明。</div></div>
+      <div class="detail-row"><div class="detail-label">新規性</div><div>不明。</div></div>
+      <div class="detail-row"><div class="detail-label">方法・データ</div><div>古代DNA以外の方法・データは不明。</div></div>
+      <div class="detail-row caution"><div class="detail-label">注意点</div><div>Abstract欠損。Evidenceの低点は研究自体の弱さを意味しない。</div></div>
+    </div>
+
+    <div class="modal-footer">
+      <a class="original-link" href="https://pubmed.ncbi.nlm.nih.gov/43161364/" target="_blank" rel="noopener">Original paper ↗</a>
+      <span class="doi">DOI: 10.1038/d41586-026-03619-6</span>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="paper-modal-5" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="paper-modal-5-title">
+    <button class="modal-close" type="button" data-close-modal aria-label="閉じる">×</button>
+    <div class="modal-number">05</div>
+    <h2 class="modal-title" id="paper-modal-5-title">Structural features of Alu RNA. Éminences grise behind ADAR-mediated Alu editing.</h2>
+    <div class="modal-authors">Borovská I, Leginus L, Hučko M, Klucar L, Královičová J</div>
+    <div class="modal-meta">Nucleic acids research · 2026 Nov 23</div>
+
+    <div class="detail-list">
+      <div class="detail-row"><div class="detail-label">やったこと</div><div>Alu RNA構造とADAR編集の関係を検証。</div></div>
+      <div class="detail-row"><div class="detail-label">主な結果</div><div>予測二本鎖安定性より保存された祖先的構造の形成が編集効率に重要だった。</div></div>
+      <div class="detail-row"><div class="detail-label">新規性</div><div>Alu内部構造による編集制御層の提示。</div></div>
+      <div class="detail-row"><div class="detail-label">方法・データ</div><div>プラスミドレポーター、構造誘導変異、RNA構造マッピング、SRP9/14操作。</div></div>
+      <div class="detail-row caution"><div class="detail-label">注意点</div><div>内在性転写産物全般への一般化は不明。</div></div>
+    </div>
+
+    <div class="modal-footer">
+      <a class="original-link" href="https://pubmed.ncbi.nlm.nih.gov/43179134/" target="_blank" rel="noopener">Original paper ↗</a>
+      <span class="doi">DOI: 10.1093/nar/gkag1368</span>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="paper-modal-6" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="paper-modal-6-title">
+    <button class="modal-close" type="button" data-close-modal aria-label="閉じる">×</button>
+    <div class="modal-number">06</div>
+    <h2 class="modal-title" id="paper-modal-6-title">A conserved type III effector protein modulates pathogen-associated organ abscission in apple and Arabidopsis.</h2>
+    <div class="modal-authors">Yuan X, Slack SM, Schachterle JK, Wang P, Guo H, Yin Y, Sundin GW</div>
+    <div class="modal-meta">Proceedings of the National Academy of Sciences of the United States of America · 2026 Dec 15</div>
+
+    <div class="detail-list">
+      <div class="detail-row"><div class="detail-label">やったこと</div><div>細菌のIII型エフェクターが植物の器官脱離に及ぼす作用を調べた。</div></div>
+      <div class="detail-row"><div class="detail-label">主な結果</div><div>HopPtoCEaとHopC1が脱離を遅らせ、細菌増殖を促進した。AtGALK2も防御に関与。</div></div>
+      <div class="detail-row"><div class="detail-label">新規性</div><div>器官脱離を標的とする保存された病原性機構。</div></div>
+      <div class="detail-row"><div class="detail-label">方法・データ</div><div>リンゴとシロイヌナズナ、野外・制御条件、遺伝子欠失、発現解析、T-DNA変異体。</div></div>
+      <div class="detail-row caution"><div class="detail-label">注意点</div><div>直接的な分子標的や他植物への一般化は不明。</div></div>
+    </div>
+
+    <div class="modal-footer">
+      <a class="original-link" href="https://pubmed.ncbi.nlm.nih.gov/43159259/" target="_blank" rel="noopener">Original paper ↗</a>
+      <span class="doi">DOI: 10.1073/pnas.2614794123</span>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="paper-modal-7" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="paper-modal-7-title">
+    <button class="modal-close" type="button" data-close-modal aria-label="閉じる">×</button>
+    <div class="modal-number">07</div>
+    <h2 class="modal-title" id="paper-modal-7-title">Structural basis of multimodal adsorption and infection initiation by Vibrio phage Peru-2.</h2>
+    <div class="modal-authors">Yu H, Zhao J, Yue J, Molineux IJ, Liu J, Robins WP, Mekalanos JJ</div>
+    <div class="modal-meta">Proceedings of the National Academy of Sciences of the United States of America · 2026 Dec 15</div>
+
+    <div class="detail-list">
+      <div class="detail-row"><div class="detail-label">やったこと</div><div>VibrioファージPeru-2の吸着と感染開始を構造解析。</div></div>
+      <div class="detail-row"><div class="detail-label">主な結果</div><div>六つの柔軟なテールスパイクがVPSへの結合に関与し、複数様式の吸着が観察された。</div></div>
+      <div class="detail-row"><div class="detail-label">新規性</div><div>Peru-2の多様な吸着様式とゲノム放出中間体の解明。</div></div>
+      <div class="detail-row"><div class="detail-label">方法・データ</div><div>単粒子cryo-EM、cryo-ET、酵素活性解析。</div></div>
+      <div class="detail-row caution"><div class="detail-label">注意点</div><div>各構造の必須性や他ファージへの一般化は不明。</div></div>
+    </div>
+
+    <div class="modal-footer">
+      <a class="original-link" href="https://pubmed.ncbi.nlm.nih.gov/43148011/" target="_blank" rel="noopener">Original paper ↗</a>
+      <span class="doi">DOI: 10.1073/pnas.2620378123</span>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="paper-modal-8" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="paper-modal-8-title">
+    <button class="modal-close" type="button" data-close-modal aria-label="閉じる">×</button>
+    <div class="modal-number">08</div>
+    <h2 class="modal-title" id="paper-modal-8-title">Naturally elevated CO2 reshapes sea urchin diet, gut microbiomes, and host-microbiome transcriptional responses.</h2>
+    <div class="modal-authors">Hudson CJ, Harvey BP, Huerlimann R, Tatsumi C, Jolly J, Ravasi T</div>
+    <div class="modal-meta">The ISME journal · 2026 Dec 09</div>
+
+    <div class="detail-list">
+      <div class="detail-row"><div class="detail-label">やったこと</div><div>日本の火山性CO2湧出域でウニの腸内環境を比較。</div></div>
+      <div class="detail-row"><div class="detail-label">主な結果</div><div>群集組成、宿主・微生物の転写、餌藻類組成が変化したが微生物多様性は変化しなかった。</div></div>
+      <div class="detail-row"><div class="detail-label">新規性</div><div>自然の酸性化に伴う多層的な宿主微生物系の再編。</div></div>
+      <div class="detail-row"><div class="detail-label">方法・データ</div><div>群集解析、宿主・微生物トランスクリプトーム、食性、共発現解析。</div></div>
+      <div class="detail-row caution"><div class="detail-label">注意点</div><div>餌とCO2の直接効果を区別できず、サンプル数も不明。</div></div>
+    </div>
+
+    <div class="modal-footer">
+      <a class="original-link" href="https://pubmed.ncbi.nlm.nih.gov/43170946/" target="_blank" rel="noopener">Original paper ↗</a>
+      <span class="doi">DOI: 10.1093/ismejo/wrag309</span>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="paper-modal-9" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="paper-modal-9-title">
+    <button class="modal-close" type="button" data-close-modal aria-label="閉じる">×</button>
+    <div class="modal-number">09</div>
+    <h2 class="modal-title" id="paper-modal-9-title">Microbial DNA decay within stalagmites preserves a molecular record of time.</h2>
+    <div class="modal-authors">Winkler L, Borry M, Stahl R, Johnson KR, Frisia S, Küsel K, Warinner C</div>
+    <div class="modal-meta">Nature communications · 2026 Dec 08</div>
+
+    <div class="detail-list">
+      <div class="detail-row"><div class="detail-label">やったこと</div><div>ラオスの石筍で微生物古代DNAの劣化を年代と比較。</div></div>
+      <div class="detail-row"><div class="detail-label">主な結果</div><div>断片短縮と末端脱アミノ化が進み、pmaxは約2.7万年間飽和しなかった。</div></div>
+      <div class="detail-row"><div class="detail-label">新規性</div><div>石筍DNAを利用する地質年代時計の基盤。</div></div>
+      <div class="detail-row"><div class="detail-label">方法・データ</div><div>約3.8万年の石筍、メタゲノムアセンブリ、PyDamage。</div></div>
+      <div class="detail-row caution"><div class="detail-label">注意点</div><div>地点固有の指標であり他環境での較正と汚染評価が必要。</div></div>
+    </div>
+
+    <div class="modal-footer">
+      <a class="original-link" href="https://pubmed.ncbi.nlm.nih.gov/43155080/" target="_blank" rel="noopener">Original paper ↗</a>
+      <span class="doi">DOI: 10.1038/s41467-026-79804-y</span>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="paper-modal-10" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="paper-modal-10-title">
+    <button class="modal-close" type="button" data-close-modal aria-label="閉じる">×</button>
+    <div class="modal-number">10</div>
+    <h2 class="modal-title" id="paper-modal-10-title">Convergent evolution shaped the adaptation of chlamydiae to dictyostelid hosts.</h2>
+    <div class="modal-authors">Helmlinger L, Collingro A, Panhölzl F, Cyran N, Holland M, DiSalvo S, Haselkorn T, Horn M</div>
+    <div class="modal-meta">mBio · 2026 Dec 11</div>
+
+    <div class="detail-list">
+      <div class="detail-row"><div class="detail-label">やったこと</div><div>細胞性粘菌に共生するクラミジアの生活環を比較。</div></div>
+      <div class="detail-row"><div class="detail-label">主な結果</div><div>七共生体で発生制御遺伝子が減少し、典型的な細胞外形態を経ず感染した。独立した水平伝播も推定。</div></div>
+      <div class="detail-row"><div class="detail-label">新規性</div><div>宿主の条件的多細胞性に伴う古い生活環の収斂的縮小。</div></div>
+      <div class="detail-row"><div class="detail-label">方法・データ</div><div>二科七共生体、比較ゲノム、TEM、転写解析、感染実験。</div></div>
+      <div class="detail-row caution"><div class="detail-label">注意点</div><div>宿主多細胞性が直接の選択要因だったかは歴史的推論。</div></div>
+    </div>
+
+    <div class="modal-footer">
+      <a class="original-link" href="https://pubmed.ncbi.nlm.nih.gov/43170515/" target="_blank" rel="noopener">Original paper ↗</a>
+      <span class="doi">DOI: 10.1128/mbio.01995-26</span>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="paper-modal-11" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="paper-modal-11-title">
+    <button class="modal-close" type="button" data-close-modal aria-label="閉じる">×</button>
+    <div class="modal-number">11</div>
+    <h2 class="modal-title" id="paper-modal-11-title">Perspective paper Immigration is not neutral: upstream species filtering determines microbial communities in wastewater treatment.</h2>
+    <div class="modal-authors">Peces M, Vestergaard SZ, Riisgaard-Jensen M, Nierychlo M, Nielsen PH</div>
+    <div class="modal-meta">The ISME journal · 2026 Dec 07</div>
+
+    <div class="detail-list">
+      <div class="detail-row"><div class="detail-label">やったこと</div><div>活性汚泥群集の移入モデルを再検討。</div></div>
+      <div class="detail-row"><div class="detail-label">主な結果</div><div>著者は全検出分類群が流入水にも存在し、中立モデルの不適合は移入の否定ではないと論じる。</div></div>
+      <div class="detail-row"><div class="detail-label">新規性</div><div>受動的・能動的移入者と上流の階層的選別の区別。</div></div>
+      <div class="detail-row"><div class="detail-label">方法・データ</div><div>既存の深度の高いDNA解析と群集モデルに基づくPerspective。</div></div>
+      <div class="detail-row caution"><div class="detail-label">注意点</div><div>流入での検出は永続的な常在集団の不存在を直接証明しない。</div></div>
+    </div>
+
+    <div class="modal-footer">
+      <a class="original-link" href="https://pubmed.ncbi.nlm.nih.gov/43146823/" target="_blank" rel="noopener">Original paper ↗</a>
+      <span class="doi">DOI: 10.1093/ismejo/wrag304</span>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="paper-modal-12" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="paper-modal-12-title">
+    <button class="modal-close" type="button" data-close-modal aria-label="閉じる">×</button>
+    <div class="modal-number">12</div>
+    <h2 class="modal-title" id="paper-modal-12-title">ProFinder: candidate constitutive promoter prediction across the bacterial tree for genetic tool development in non-model species.</h2>
+    <div class="modal-authors">Gautam A, Marsh JW</div>
+    <div class="modal-meta">Nucleic acids research · 2026 Nov 23</div>
+
+    <div class="detail-list">
+      <div class="detail-row"><div class="detail-label">やったこと</div><div>細菌横断的な構成的プロモーター予測法ProFinderを開発。</div></div>
+      <div class="detail-row"><div class="detail-label">主な結果</div><div>既存分類器に匹敵する精度とGC極端値への頑健性を示し、ほぼ全ゲノムで候補を得た。</div></div>
+      <div class="detail-row"><div class="detail-label">新規性</div><div>保存マーカーと系統横断モチーフを利用する候補選定。</div></div>
+      <div class="detail-row"><div class="detail-label">方法・データ</div><div>98遺伝子、72モチーフ、56700ゲノム、149門。</div></div>
+      <div class="detail-row caution"><div class="detail-label">注意点</div><div>候補の存在は実際の構成的発現を保証しない。</div></div>
+    </div>
+
+    <div class="modal-footer">
+      <a class="original-link" href="https://pubmed.ncbi.nlm.nih.gov/43152177/" target="_blank" rel="noopener">Original paper ↗</a>
+      <span class="doi">DOI: 10.1093/nar/gkag1318</span>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="paper-modal-13" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="paper-modal-13-title">
+    <button class="modal-close" type="button" data-close-modal aria-label="閉じる">×</button>
+    <div class="modal-number">13</div>
+    <h2 class="modal-title" id="paper-modal-13-title">TrIdent-an R package to automate transductomics analysis of virus-like particle mediated DNA mobilization.</h2>
+    <div class="modal-authors">Maier JL, Gin C, Rabasco J, Yang Y, Bass A, Spencer W, Duerkop BA, Callahan B, et al.</div>
+    <div class="modal-meta">Microbiome · 2026 Sep 16</div>
+
+    <div class="detail-list">
+      <div class="detail-row"><div class="detail-label">やったこと</div><div>VLP由来リードのカバレッジパターンを分類するTrIdentを開発。</div></div>
+      <div class="detail-row"><div class="detail-label">主な結果</div><div>人間同士の一致度に近い分類を短時間で実施し、マウス腸内の特定細菌科由来DNAの濃縮を検出。</div></div>
+      <div class="detail-row"><div class="detail-label">新規性</div><div>transductomicsの自動分類Rパッケージ。</div></div>
+      <div class="detail-row"><div class="detail-label">方法・データ</div><div>VLP精製、メタゲノムコンティグへのマッピング、パターン照合、マウス糞便。</div></div>
+      <div class="detail-row caution"><div class="detail-label">注意点</div><div>DNAの包装は実際の遺伝子伝達成功を示さない。</div></div>
+    </div>
+
+    <div class="modal-footer">
+      <a class="original-link" href="https://pubmed.ncbi.nlm.nih.gov/43145420/" target="_blank" rel="noopener">Original paper ↗</a>
+      <span class="doi">DOI: 10.1186/s40168-026-02546-y</span>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="paper-modal-14" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="paper-modal-14-title">
+    <button class="modal-close" type="button" data-close-modal aria-label="閉じる">×</button>
+    <div class="modal-number">14</div>
+    <h2 class="modal-title" id="paper-modal-14-title">Multi-Omics Processing Pipeline (MOPP): coverage-guided denoising of microbial metagenomic, metatranscriptomic, and metatranslatomic profiles.</h2>
+    <div class="modal-authors">Weng Y, Moyne O, Walker C, Haddad E, Lieng C, Chin L, Rahman G, McDonald D, et al.</div>
+    <div class="modal-meta">mSystems · 2026 Dec 08</div>
+
+    <div class="detail-list">
+      <div class="detail-row"><div class="detail-label">やったこと</div><div>メタゲノムのカバレッジ幅でRNA解析用参照を絞るMOPPを開発。</div></div>
+      <div class="detail-row"><div class="detail-label">主な結果</div><div>検出ゲノム単位を99%削減しつつリード88%を保持、F1を0.02から0.61へ改善。</div></div>
+      <div class="detail-row"><div class="detail-label">新規性</div><div>ゲノム・転写・翻訳層の統合的ノイズ除去。</div></div>
+      <div class="detail-row"><div class="detail-label">方法・データ</div><div>79種の合成群集、metaRibo-Seq、乳児・成人糞便データ。</div></div>
+      <div class="detail-row caution"><div class="detail-label">注意点</div><div>参照が乏しい群集や低存在量の活性菌では真の信号を除く可能性。</div></div>
+    </div>
+
+    <div class="modal-footer">
+      <a class="original-link" href="https://pubmed.ncbi.nlm.nih.gov/43152651/" target="_blank" rel="noopener">Original paper ↗</a>
+      <span class="doi">DOI: 10.1128/msystems.00584-26</span>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="paper-modal-15" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="paper-modal-15-title">
+    <button class="modal-close" type="button" data-close-modal aria-label="閉じる">×</button>
+    <div class="modal-number">15</div>
+    <h2 class="modal-title" id="paper-modal-15-title">Transcription termination safeguards quiescent chromatin for faithful cell-cycle reentry.</h2>
+    <div class="modal-authors">Prashanth AK, Bhardwaj A, Kadumuri RV, Chavali S, Chalamcharla VR</div>
+    <div class="modal-meta">Science advances · 2026 Dec 11</div>
+
+    <div class="detail-list">
+      <div class="detail-row"><div class="detail-label">やったこと</div><div>分裂酵母の休止期における転写終結因子Ppn1の役割を解析。</div></div>
+      <div class="detail-row"><div class="detail-label">主な結果</div><div>Ppn1欠損でコヒーシン配置が崩れ再増殖時に異数性が生じ、再導入で回復した。</div></div>
+      <div class="detail-row"><div class="detail-label">新規性</div><div>転写ストレスによる休止期の構造的消耗という概念。</div></div>
+      <div class="detail-row"><div class="detail-label">方法・データ</div><div>分裂酵母、Ppn1領域解析、クロマチン・細胞周期解析、再導入。</div></div>
+      <div class="detail-row caution"><div class="detail-label">注意点</div><div>他の真核生物への一般化と寿命との関係は未確定。</div></div>
+    </div>
+
+    <div class="modal-footer">
+      <a class="original-link" href="https://pubmed.ncbi.nlm.nih.gov/43171470/" target="_blank" rel="noopener">Original paper ↗</a>
+      <span class="doi">DOI: 10.1126/sciadv.aei0720</span>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="paper-modal-16" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="paper-modal-16-title">
+    <button class="modal-close" type="button" data-close-modal aria-label="閉じる">×</button>
+    <div class="modal-number">16</div>
+    <h2 class="modal-title" id="paper-modal-16-title">Identification of novel antibiotic resistance gene variants in pet café animals.</h2>
+    <div class="modal-authors">Li M, Wu Z, Wei J, Ke H, Zhong P, Ling J, Ruan Y, Ye X, et al.</div>
+    <div class="modal-meta">Ecotoxicology and environmental safety · 2026 Dec 10</div>
+
+    <div class="detail-list">
+      <div class="detail-row"><div class="detail-label">やったこと</div><div>ペットカフェ動物の機能的レジストームを調査。</div></div>
+      <div class="detail-row"><div class="detail-label">主な結果</div><div>167の非冗長耐性遺伝子と七つの新規機能変異候補を同定。</div></div>
+      <div class="detail-row"><div class="detail-label">新規性</div><div>ペットカフェが見過ごされてきた機能的耐性遺伝子の貯蔵場所である可能性。</div></div>
+      <div class="detail-row"><div class="detail-label">方法・データ</div><div>三店舗56試料、20糞便試料の機能メタゲノム、配列・系統・機能解析。</div></div>
+      <div class="detail-row caution"><div class="detail-label">注意点</div><div>店舗数が限られ、ヒトへの伝播は示していない。</div></div>
+    </div>
+
+    <div class="modal-footer">
+      <a class="original-link" href="https://pubmed.ncbi.nlm.nih.gov/43166197/" target="_blank" rel="noopener">Original paper ↗</a>
+      <span class="doi">DOI: 10.1016/j.ecoenv.2026.121173</span>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="paper-modal-17" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="paper-modal-17-title">
+    <button class="modal-close" type="button" data-close-modal aria-label="閉じる">×</button>
+    <div class="modal-number">17</div>
+    <h2 class="modal-title" id="paper-modal-17-title">Comparison of bacterial and antibiotic resistance gene profiles among bioaerosols found in pig confinement buildings and their surrounding environment.</h2>
+    <div class="modal-authors">Khalloufi A, Thibodeau A, Thériault WP, Létourneau V, Turgeon N, Lemieux J, St-Germain M-W, Veillette M, et al.</div>
+    <div class="modal-meta">Applied and environmental microbiology · 2026 Dec 09</div>
+
+    <div class="detail-list">
+      <div class="detail-row"><div class="detail-label">やったこと</div><div>養豚施設からの細菌と耐性遺伝子の空中拡散を調査。</div></div>
+      <div class="detail-row"><div class="detail-label">主な結果</div><div>粒子と細菌濃度は屋内から風下へ低下し、排気口の群集は屋内に類似した。</div></div>
+      <div class="detail-row"><div class="detail-label">新規性</div><div>排気口採取の監視手法としての有用性。</div></div>
+      <div class="detail-row"><div class="detail-label">方法・データ</div><div>八施設、屋内・排気口・風下1km、粒子測定、DNA定量、群集解析。</div></div>
+      <div class="detail-row caution"><div class="detail-label">注意点</div><div>気象条件や背景由来の寄与、感染性は不明。</div></div>
+    </div>
+
+    <div class="modal-footer">
+      <a class="original-link" href="https://pubmed.ncbi.nlm.nih.gov/43158501/" target="_blank" rel="noopener">Original paper ↗</a>
+      <span class="doi">DOI: 10.1128/aem.01238-26</span>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="paper-modal-18" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="paper-modal-18-title">
+    <button class="modal-close" type="button" data-close-modal aria-label="閉じる">×</button>
+    <div class="modal-number">18</div>
+    <h2 class="modal-title" id="paper-modal-18-title">Genomic, physiological, and transcriptomic responses to pH stress in &quot;Methylocystis sumavensis&quot; JAN1, a novel peatland methanotroph.</h2>
+    <div class="modal-authors">Nweze JA, Wutkowska M, Ibrahim G, Daebeler A</div>
+    <div class="modal-meta">Applied and environmental microbiology · 2026 Dec 09</div>
+
+    <div class="detail-list">
+      <div class="detail-row"><div class="detail-label">やったこと</div><div>泥炭地由来メタン酸化菌JAN1を分離しpH応答を解析。</div></div>
+      <div class="detail-row"><div class="detail-label">主な結果</div><div>両ストレスで膜・輸送・修復関連転写が増え、酸性側では呼吸レドックス調整関連遺伝子が誘導された。</div></div>
+      <div class="detail-row"><div class="detail-label">新規性</div><div>メタン酸化菌のpH耐性を支える代謝可塑性。</div></div>
+      <div class="detail-row"><div class="detail-label">方法・データ</div><div>集積培養、単細胞選別、ゲノム、pH5.0・6.8・9.0の転写比較。</div></div>
+      <div class="detail-row caution"><div class="detail-label">注意点</div><div>転写変化は酵素活性や生態系のメタン消費を直接示さない。</div></div>
+    </div>
+
+    <div class="modal-footer">
+      <a class="original-link" href="https://pubmed.ncbi.nlm.nih.gov/43158456/" target="_blank" rel="noopener">Original paper ↗</a>
+      <span class="doi">DOI: 10.1128/aem.01723-26</span>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="paper-modal-19" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="paper-modal-19-title">
+    <button class="modal-close" type="button" data-close-modal aria-label="閉じる">×</button>
+    <div class="modal-number">19</div>
+    <h2 class="modal-title" id="paper-modal-19-title">Hibernation factors are prone to structural divergence and spontaneous loss in bacterial species.</h2>
+    <div class="modal-authors">Chan LI, Omae K, Brown CR, Amikura K, Helena-Bueno K, Ekemezie CL, Clark J, Nishide K, et al.</div>
+    <div class="modal-meta">Nature communications · 2026 Dec 07</div>
+
+    <div class="detail-list">
+      <div class="detail-row"><div class="detail-label">やったこと</div><div>細菌のリボソーム休眠因子の保存性と構造を再評価。</div></div>
+      <div class="detail-row"><div class="detail-label">主な結果</div><div>代表細菌の10%以上で既知因子が全て欠失し、HPF/RaiA様因子には別構造も存在した。</div></div>
+      <div class="detail-row"><div class="detail-label">新規性</div><div>休眠因子の頻繁な喪失と条件特異的な構造多様化。</div></div>
+      <div class="detail-row"><div class="detail-label">方法・データ</div><div>比較ゲノム、ドメイン構造解析、ストレス条件での機能評価。</div></div>
+      <div class="detail-row caution"><div class="detail-label">注意点</div><div>未知の相同因子の見落としや欠失種の生存機構は不明。</div></div>
+    </div>
+
+    <div class="modal-footer">
+      <a class="original-link" href="https://pubmed.ncbi.nlm.nih.gov/43149575/" target="_blank" rel="noopener">Original paper ↗</a>
+      <span class="doi">DOI: 10.1038/s41467-026-79971-y</span>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="paper-modal-20" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="paper-modal-20-title">
+    <button class="modal-close" type="button" data-close-modal aria-label="閉じる">×</button>
+    <div class="modal-number">20</div>
+    <h2 class="modal-title" id="paper-modal-20-title">Bacterial community profiling and genome-based identification of cultured seafood isolates guide phage cocktail development against Pseudomonas bubulae.</h2>
+    <div class="modal-authors">Lim YX, Chen L</div>
+    <div class="modal-meta">Applied and environmental microbiology · 2026 Dec 07</div>
+
+    <div class="detail-list">
+      <div class="detail-row"><div class="detail-label">やったこと</div><div>魚介類の腐敗菌を調べ標的ファージ混合物を評価。</div></div>
+      <div class="detail-row"><div class="detail-label">主な結果</div><div>P. bubulaeを標的とした三種のファージで菌数が減少したが再増殖や感受性低下も見られた。</div></div>
+      <div class="detail-row"><div class="detail-label">新規性</div><div>群集・ゲノム情報に基づく標的特異的な腐敗制御。</div></div>
+      <div class="detail-row"><div class="detail-label">方法・データ</div><div>七品目21試料、16S解析、42分離株、ファージゲノム、食品試験。</div></div>
+      <div class="detail-row caution"><div class="detail-label">注意点</div><div>自然の混合腐敗群集での有効性は未検証。</div></div>
+    </div>
+
+    <div class="modal-footer">
+      <a class="original-link" href="https://pubmed.ncbi.nlm.nih.gov/43146985/" target="_blank" rel="noopener">Original paper ↗</a>
+      <span class="doi">DOI: 10.1128/aem.01456-26</span>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="paper-modal-21" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="paper-modal-21-title">
+    <button class="modal-close" type="button" data-close-modal aria-label="閉じる">×</button>
+    <div class="modal-number">21</div>
+    <h2 class="modal-title" id="paper-modal-21-title">Bacillus competence pili can bind single- and double-stranded DNA and mediate uptake.</h2>
+    <div class="modal-authors">Kilb A, Truzzi L, Dempwolff F, Graumann PL</div>
+    <div class="modal-meta">Nucleic acids research · 2026 Nov 23</div>
+
+    <div class="detail-list">
+      <div class="detail-row"><div class="detail-label">やったこと</div><div>Bacillus類のコンピテンス線毛のDNA結合と取り込みを調べた。</div></div>
+      <div class="detail-row"><div class="detail-label">主な結果</div><div>主要・副次ピリンが一本鎖と二本鎖DNAに同程度の親和性を示し、一本鎖も膜通過前の区画で移動した。</div></div>
+      <div class="detail-row"><div class="detail-label">新規性</div><div>線毛が両形態のDNAを取り込む機構の提示。</div></div>
+      <div class="detail-row"><div class="detail-label">方法・データ</div><div>B. subtilisとG. thermodenitrificans、精製ピリン、結合・動態解析。</div></div>
+      <div class="detail-row caution"><div class="detail-label">注意点</div><div>栄養利用や自然環境での寄与は仮説。</div></div>
+    </div>
+
+    <div class="modal-footer">
+      <a class="original-link" href="https://pubmed.ncbi.nlm.nih.gov/43160649/" target="_blank" rel="noopener">Original paper ↗</a>
+      <span class="doi">DOI: 10.1093/nar/gkag1331</span>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="paper-modal-22" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="paper-modal-22-title">
+    <button class="modal-close" type="button" data-close-modal aria-label="閉じる">×</button>
+    <div class="modal-number">22</div>
+    <h2 class="modal-title" id="paper-modal-22-title">Relaxase asymmetry drives initiation of bacterial conjugation.</h2>
+    <div class="modal-authors">Gorenkin D, Liang R, Patkowski JB, Bodet-Lefèvre S, Costa TRD, Ilangovan A</div>
+    <div class="modal-meta">Nature communications · 2026 Nov 03</div>
+
+    <div class="detail-list">
+      <div class="detail-row"><div class="detail-label">やったこと</div><div>Fプラスミドの接合開始時のTraI協働機構を解析。</div></div>
+      <div class="detail-row"><div class="detail-label">主な結果</div><div>非対称二量体が形成され、一方のDNA処理と他方のヘリカーゼ装填が連携することを示した。</div></div>
+      <div class="detail-row"><div class="detail-label">新規性</div><div>DNA切断とヘリカーゼ装填を結ぶ制御機構。</div></div>
+      <div class="detail-row"><div class="detail-label">方法・データ</div><div>cryo-EM、DNA・タンパク質機能解析。</div></div>
+      <div class="detail-row caution"><div class="detail-label">注意点</div><div>他の接合系への一般化は不明。</div></div>
+    </div>
+
+    <div class="modal-footer">
+      <a class="original-link" href="https://pubmed.ncbi.nlm.nih.gov/43149589/" target="_blank" rel="noopener">Original paper ↗</a>
+      <span class="doi">DOI: 10.1038/s41467-026-78888-w</span>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="paper-modal-23" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="paper-modal-23-title">
+    <button class="modal-close" type="button" data-close-modal aria-label="閉じる">×</button>
+    <div class="modal-number">23</div>
+    <h2 class="modal-title" id="paper-modal-23-title">ATP-dependent dimerization of BrxC coordinates BrxBCZ assembly for phage exclusion.</h2>
+    <div class="modal-authors">Li S, Xu T, Zhang W, Du S, Qi L, Tang Y, Xie R, Chen G, et al.</div>
+    <div class="modal-meta">Nature communications · 2026 Nov 02</div>
+
+    <div class="detail-list">
+      <div class="detail-row"><div class="detail-label">やったこと</div><div>大腸菌BREXのBrxBCZ複合体を構造・機能解析。</div></div>
+      <div class="detail-row"><div class="detail-label">主な結果</div><div>ATP結合でBrxCが二量体化しBrxBがBrxZとの足場となる。排除とメチル化を分離できる変異も同定。</div></div>
+      <div class="detail-row"><div class="detail-label">新規性</div><div>エネルギー依存的なBREX排除装置の構造基盤。</div></div>
+      <div class="detail-row"><div class="detail-label">方法・データ</div><div>cryo-EM、変異体、酵素活性、防御・メチル化評価。</div></div>
+      <div class="detail-row caution"><div class="detail-label">注意点</div><div>感染時の最終的な排除機構や他BREX型への一般化は不明。</div></div>
+    </div>
+
+    <div class="modal-footer">
+      <a class="original-link" href="https://pubmed.ncbi.nlm.nih.gov/43145087/" target="_blank" rel="noopener">Original paper ↗</a>
+      <span class="doi">DOI: 10.1038/s41467-026-79169-2</span>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="paper-modal-24" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="paper-modal-24-title">
+    <button class="modal-close" type="button" data-close-modal aria-label="閉じる">×</button>
+    <div class="modal-number">24</div>
+    <h2 class="modal-title" id="paper-modal-24-title">Evolutionary constraints and genomic plasticity of a distinct thaumarchaeotal group 1.1c lineage from CO2-rich groundwater.</h2>
+    <div class="modal-authors">Kim M, Kim SJ, Ko KS, Koh DC, Kim DH, Chae G, Li M, Park SJ</div>
+    <div class="modal-meta">Environmental microbiome · 2026 Sep 16</div>
+
+    <div class="detail-list">
+      <div class="detail-row"><div class="detail-label">やったこと</div><div>酸性・微好気地下水のGroup 1.1c古細菌を比較ゲノム解析。</div></div>
+      <div class="detail-row"><div class="detail-label">主な結果</div><div>三MAGはアンモニア酸化・典型的3HP/4HB経路を欠き、従属栄養と好気呼吸の潜在能力を持つ。コア遺伝子は浄化選択と整合。</div></div>
+      <div class="detail-row"><div class="detail-label">新規性</div><div>地下水系統のゲノム情報拡充と系統内の進化的制約の記述。</div></div>
+      <div class="detail-row"><div class="detail-label">方法・データ</div><div>三MAGと公開33ゲノム、系統解析、組換えモデル、dN/dS、コドン解析。</div></div>
+      <div class="detail-row caution"><div class="detail-label">注意点</div><div>環境メタデータ不統一、MAG欠損、tAIのモデル依存性。G1/G2の記述にも曖昧さがある。</div></div>
+    </div>
+
+    <div class="modal-footer">
+      <a class="original-link" href="https://pubmed.ncbi.nlm.nih.gov/43150353/" target="_blank" rel="noopener">Original paper ↗</a>
+      <span class="doi">DOI: 10.1186/s40793-026-00964-x</span>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="paper-modal-25" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="paper-modal-25-title">
+    <button class="modal-close" type="button" data-close-modal aria-label="閉じる">×</button>
+    <div class="modal-number">25</div>
+    <h2 class="modal-title" id="paper-modal-25-title">Profiling the intratumoral microbiome in murine pancreatic ductal adenocarcinoma: a longitudinal assessment of contamination sources and decontamination strategies.</h2>
+    <div class="modal-authors">Dang L, Eskelson L, Hamm J, Wollborn T, Dresbach A, Blumberg J, Wegner U, Beißbarth T, et al.</div>
+    <div class="modal-meta">mSystems · 2026 Dec 10</div>
+
+    <div class="detail-list">
+      <div class="detail-row"><div class="detail-label">やったこと</div><div>マウス膵腫瘍の微生物解析で汚染源と除染手法を評価。</div></div>
+      <div class="detail-row"><div class="detail-label">主な結果</div><div>処理者や時期が陰性対照の組成に影響し、Nj法が比較指標と反復一致度で優れた。凍結試料では有望だがFFPEでは限界があった。</div></div>
+      <div class="detail-row"><div class="detail-label">新規性</div><div>長期汚染評価に基づく全長16S解析の除染指針。</div></div>
+      <div class="detail-row"><div class="detail-label">方法・データ</div><div>四年間337陰性対照、Nanopore全長16S、四除染法、技術反復、KPCマウス。</div></div>
+      <div class="detail-row caution"><div class="detail-label">注意点</div><div>単一の研究環境・モデルへの依存、除染後の信号が真の腫瘍内菌であることは未確証。</div></div>
+    </div>
+
+    <div class="modal-footer">
+      <a class="original-link" href="https://pubmed.ncbi.nlm.nih.gov/43164647/" target="_blank" rel="noopener">Original paper ↗</a>
+      <span class="doi">DOI: 10.1128/msystems.01098-26</span>
+    </div>
+  </section>
+</div>
+
+<script>
+const search = document.getElementById('search');
+const count = document.getElementById('visibleCount');
+const papers = [...document.querySelectorAll('.paper')];
+const modals = [...document.querySelectorAll('.modal')];
+let lastTrigger = null;
+
+function applySearch(){
+  const q = search.value.toLowerCase().trim();
+  let visible = 0;
+  papers.forEach(p => {
+    const show = !q || p.dataset.search.includes(q);
+    p.classList.toggle('hidden', !show);
+    if(show) visible += 1;
+  });
+  count.textContent = `${visible} / ${papers.length}`;
+}
+
+function openModal(trigger){
+  const modal = document.getElementById(trigger.dataset.modalId);
+  if(!modal) return;
+  lastTrigger = trigger;
+  modal.hidden = false;
+  document.body.classList.add('modal-open');
+  const close = modal.querySelector('.modal-close');
+  if(close) close.focus();
+}
+
+function closeModal(modal){
+  if(!modal || modal.hidden) return;
+  modal.hidden = true;
+  document.body.classList.remove('modal-open');
+  if(lastTrigger){
+    lastTrigger.focus();
+    lastTrigger = null;
+  }
+}
+
+papers.forEach(p => {
+  p.addEventListener('click', () => openModal(p));
+  p.addEventListener('keydown', e => {
+    if(e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      openModal(p);
+    }
+  });
+});
+
+modals.forEach(modal => {
+  modal.querySelectorAll('[data-close-modal]').forEach(el => {
+    el.addEventListener('click', () => closeModal(modal));
+  });
+});
+
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    const open = modals.find(m => !m.hidden);
+    if(open) closeModal(open);
+  }
+});
+
+search.addEventListener('input', applySearch);
+applySearch();
+</script>
+
+</body>
+</html>
